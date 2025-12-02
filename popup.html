@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 300px;
+      padding: 15px;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .toggle-btn {
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .toggle-btn:hover {
+      background: #45a049;
+    }
+    .toggle-btn.off {
+      background: #f44336;
+    }
+    .toggle-btn.off:hover {
+      background: #d32f2f;
+    }
+    .settings {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid #eee;
+    }
+    .setting-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .setting-item label {
+      font-size: 13px;
+    }
+    .setting-item input[type="range"] {
+      width: 100px;
+    }
+    .setting-item select {
+      padding: 3px 8px;
+      border-radius: 3px;
+      border: 1px solid #ccc;
+    }
+    .status {
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+      padding: 10px 0;
+      border-top: 1px solid #eee;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button id="toggleBtn" class="toggle-btn">Enable Inspector</button>
+    
+    <div class="settings">
+      <!-- ADD THESE ELEMENTS -->
+      <div class="setting-item">
+        <label for="opacitySlider">Highlight Opacity:</label>
+        <input type="range" id="opacitySlider" min="10" max="100" value="40">
+      </div>
+      
+      <div class="setting-item">
+        <label for="showDimensions">Show Dimensions:</label>
+        <input type="checkbox" id="showDimensions" checked>
+      </div>
+      
+      <div class="setting-item">
+        <label for="colorMode">Color Mode:</label>
+        <select id="colorMode">
+          <option value="random">Random Colors</option>
+          <option value="tag">By Tag Type</option>
+          <option value="depth">By Depth Level</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="status" id="status">Click Enable to start inspecting</div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
